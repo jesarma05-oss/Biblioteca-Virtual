@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario personal </title>
+<style>
+form{
+    width: 300px;
+    margin: auto;
+}
+
+label{
+    display: inline-block;
+    width: 140px;
+    text-align: right;
+}
+
+input, select{
+    margin-bottom: 5px;
+}
+</style>
+</head>
+<body>
+
+<h3 align="center">PERSONAL</h3>
+
+<form>
+
+<label> RFC:</label>
+<input type="text" name="RFC">
+
+<label>Apellido Paterno:</label>
+<input type="text" name="Apellido Paterno">
+<label>Apellido Materno:</label>
+<input type="text" name="Apellido Materno">
+<label>Nombre:</label>
+<input type="text" name="Nombre">
+<label>Email:</label>
+<input type="email" name="Email">
+<label>Telefono:</label>
+<input type="tel" name="Telefono">
+<label for=""> Sexo: </label>
+ <label><input type="radio" name="sexo" id="" value="Masculino">Masculino</label>
+ <label><input type="radio" name="sexo" id="" value="Femenino">Femenino</label>
+
+
+
+<label>Departamento:</label>
+<select name="Departamento">
+      <option>Seleccionar el departamento</option>
+      <option value="com"> Computo</option>
+      <option value="dir"> Direccion</option>
+      <option value="idi"> Idioma </option>
+</select>
+
+
+ <button>Enviar</button>
+
+</form>
+
+
+ <?php
+            echo $_GET['nombre'];
+        ?>
+
+</body>
+</html>

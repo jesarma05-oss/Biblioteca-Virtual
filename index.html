@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Biblioteca Virtual</title>
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+}
+
+#titulo {
+    background:#ccc;
+    padding:10px;
+    text-align:center;
+}
+
+#menu1 {
+    background:#999;
+    padding:10px;
+    text-align:center;
+}
+
+#menu1 ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+#menu1 li {
+    margin: 0 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+#menu1 li:hover {
+    background: #666;
+}
+
+#menu2 {
+    width: 150px;
+    float: left;
+    background: #ddd;
+    padding: 10px;
+    height: 300px;
+}
+
+#menu2 p {
+    cursor: pointer;
+    padding: 5px;
+}
+
+#menu2 p:hover {
+    background: #bbb;
+}
+
+#contenido {
+    margin-left: 170px;
+    background: #f2f2f2;
+    padding: 20px;
+    height: 300px;
+    overflow-y: auto;
+}
+
+#pie {
+    clear: both;
+    background: #ccc;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="titulo">
+    <h1>Biblioteca Virtual</h1>
+</div>
+
+<div id="menu1">
+    <nav>
+        <ul>
+            <li onclick="cargar('frm.personal.html')">Personal</li>
+<li onclick="cargar('frm.alumno.html')">Alumnos</li>
+<li onclick="cargar('frm.libros.html')">Libros</li>
+<li onclick="cargar('frm.prestamos.html')">Prestamos</li>
+        </ul>
+    </nav>
+</div>
+
+<div id="menu2">
+    <p>SOP1</p>
+    <p>SOP2</p>
+    <p>SOP3</p>
+    <p>SOP4</p>
+</div>
+
+<div id="contenido">
+    <h2>Bienvenido</h2>
+    <p>Selecciona una opción del menú</p>
+</div>
+
+<div id="pie">
+
+</div>
+
+<script>
+    function cargar(url) {
+        fetch(url)
+        .then(response => {
+            if (!response.ok) throw new Error('Archivo no encontrado');
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById('contenido').innerHTML = html;
+        })
+        .catch(error => {
+            document.getElementById('contenido').innerHTML = 
+                '<p style="color:red;">Error: No se encontró el archivo ' + url + '</p>';
+        });
+    }
+</script>
+
+</body>
+</html>

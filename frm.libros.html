@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Libros</title>
+
+ <style>
+form{
+    width: 300px;
+    margin: auto;
+}
+
+label{
+    display: inline-block;
+    width: 140px;
+    text-align: right;
+}
+
+input, select{
+    margin-bottom: 5px;
+}
+</style>
+</head>
+<body>
+
+<h3 align="center">LIBROS</h3>
+
+<form action="frm.alumno.html" method="get">
+
+    <label>Id del libro </label>
+    <input type="text" name="Id del libro">
+    <label>Nombre:</label>
+    <input type="text" name="Nombre">
+    <label> Autor </label>
+    <input type="text" name=" Autor">
+    <label> Teléfono:</label>
+    <input type="tel" name="Telefono">
+    <label> Fecha: </label>
+    <input type="date" name="Feccha">
+   
+
+    <label> Genero: </label>
+    <select name="Genero">
+        <option value="--"> Selecciona el genero </option>
+                <option value="tro"> Terror      </option>
+                <option value="rom"> Romance     </option>
+                <option value="com"> Comedia     </option>
+                <option value="dra"> Drama       </option>
+    </select>
+
+    <label> Editorial: </label>
+    <select name="Edirial">
+        <option value="--"> Selecciona la editorial </option>
+                <option value="plan"> Planeta       </option>
+                <option value="tie">  Tierra        </option>
+               
+    </select>
+
+    <button>Enviar</button>
+
+</form>
+
+ <?php
+            echo $_GET['nombre'];
+        ?>
+
+</body>
+</html>
